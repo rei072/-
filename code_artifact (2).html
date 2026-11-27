@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>未来ダー（みらいだー）公式応援サイト｜みんなで広めよう！未来のヒーロー</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: 親しみやすく丸みのあるフォント -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"M PLUS Rounded 1c"', 'sans-serif'],
+          },
+          colors: {
+            mirai: {
+              sky: '#38bdf8',
+              light: '#e0f2fe',
+              mint: '#34d399',
+              heart: '#fb7185',
+              visor: '#475569',
+              yellow: '#facc15',
+            }
+          },
+          animation: {
+            'float': 'float 3.5s ease-in-out infinite',
+            'rocket-fly': 'rocketFly 4s ease-in-out infinite',
+            'pulse-fast': 'pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'spin-slow': 'spin 12s linear infinite',
+            'wiggle': 'wiggle 1s ease-in-out infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-12px)' },
+            },
+            rocketFly: {
+              '0%, 100%': { transform: 'translate(0px, 0px) rotate(-2deg)' },
+              '50%': { transform: 'translate(10px, -16px) rotate(2deg)' },
+            },
+            wiggle: {
+              '0%, 100%': { transform: 'rotate(-4deg)' },
+              '50%': { transform: 'rotate(4deg)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* カスタム背景・装飾 */
+    body {
+      font-family: 'M PLUS Rounded 1c', sans-serif;
+      background-color: #f0f9ff;
+      background-image: radial-gradient(#bae6fd 1.5px, transparent 1.5px);
+      background-size: 28px 28px;
+      color: #1e293b;
+      overflow-x: hidden;
+    }
+
+    /* 雲の装飾シェイプ */
+    .cloud-card {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border: 3px solid #bae6fd;
+      box-shadow: 0 10px 25px -5px rgba(56, 189, 248, 0.18), 0 8px 10px -6px rgba(56, 189, 248, 0.1);
+    }
+
+    /* ジェット炎のゆらめき */
+    @keyframes flameFlicker {
+      0%, 100% { transform: scaleX(1) scaleY(1); opacity: 0.95; }
+      50% { transform: scaleX(1.18) scaleY(0.92); opacity: 0.8; }
+    }
+    .flame-anim {
+      transform-origin: left center;
+      animation: flameFlicker 0.35s ease-in-out infinite;
+    }
+
+    /* キラキラパーティクル */
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.2; transform: scale(0.8); }
+      50% { opacity: 1; transform: scale(1.2); }
+    }
+    .star-twinkle {
+      animation: twinkle 2.5s ease-in-out infinite;
+    }
+
+    /* ハートが飛び出すアニメーション */
+    @keyframes popHeart {
+      0% { transform: translateY(0) scale(0.5); opacity: 1; }
+      100% { transform: translateY(-70px) scale(1.4); opacity: 0; }
+    }
+    .pop-heart {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      animation: popHeart 0.9s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-pink-200 selection:text-pink-900">
+
+  <!-- トースト通知（alertの代わり） -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ナビゲーションバー -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b-2 border-sky-200 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-2.5 group">
+        <span class="w-9 h-9 rounded-full bg-gradient-to-tr from-sky-400 to-emerald-400 flex items-center justify-center text-white shadow-md group-hover:scale-110 transition-transform">
+          <i class="fa-solid fa-seedling text-lg"></i>
+        </span>
+        <div class="flex flex-col">
+          <span class="text-lg sm:text-xl font-black tracking-tight text-sky-600 leading-none">未来ダー<span class="text-xs font-bold text-pink-500 ml-1">公式応援サイト</span></span>
+          <span class="text-[10px] font-bold text-slate-400">総合的な学習の時間 誕生ヒーロー</span>
+        </div>
+      </a>
+
+      <!-- PCメニュー -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-bold text-slate-600">
+        <a href="#about" class="hover:text-sky-500 transition-colors">未来ダーとは？</a>
+        <a href="#charm" class="hover:text-sky-500 transition-colors">ひみつ図鑑</a>
+        <a href="#custom-editor" class="hover:text-emerald-600 transition-colors flex items-center gap-1 bg-emerald-50 px-3 py-1.5 rounded-full border border-emerald-200 text-emerald-700">
+          <i class="fa-solid fa-pen-to-square"></i> 設定を追加・編集
+        </a>
+        <a href="#play" class="hover:text-pink-500 transition-colors">おみくじ＆応援ボード</a>
+      </nav>
+
+      <!-- 右側アクションボタン -->
+      <div class="flex items-center gap-2">
+        <button onclick="shareSite()" class="bg-sky-500 hover:bg-sky-600 active:scale-95 text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-full shadow-md transition-all flex items-center gap-1.5">
+          <i class="fa-solid fa-share-nodes"></i>
+          <span>広める！</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 1. ヒーローセクション（ファーストビュー） -->
+  <section id="top" class="relative pt-8 pb-16 sm:pt-12 sm:pb-24 overflow-hidden">
+    <!-- 背景のキラキラ装飾 -->
+    <div class="absolute top-12 left-[8%] text-yellow-400 text-2xl star-twinkle"><i class="fa-solid fa-star"></i></div>
+    <div class="absolute top-28 right-[10%] text-pink-400 text-xl star-twinkle" style="animation-delay: 0.8s;"><i class="fa-solid fa-heart"></i></div>
+    <div class="absolute bottom-20 left-[15%] text-emerald-400 text-xl star-twinkle" style="animation-delay: 1.4s;"><i class="fa-solid fa-sparkles"></i></div>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        
+        <!-- 左側：キャッチコピー＆応援ボタン -->
+        <div class="lg:col-span-6 text-center lg:text-left space-y-5">
+          <div class="inline-flex items-center gap-2 bg-white border-2 border-amber-300 text-amber-700 px-4 py-1.5 rounded-full text-xs sm:text-sm font-extrabold shadow-sm animate-bounce">
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-ping"></span>
+            認知度アップ大作戦 実施中！
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl font-black text-slate-800 leading-tight tracking-tight">
+            みんなで広めよう！<br>
+            未来へ飛ぶヒーロー<br>
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-500 via-emerald-500 to-pink-500 text-4xl sm:text-6xl inline-block mt-1">
+              『未来ダー』
+            </span>
+          </h1>
+
+          <p class="text-slate-600 text-sm sm:text-base font-medium leading-relaxed max-w-xl mx-auto lg:mx-0">
+            学校の「総合的な学習の時間」から誕生した、希望の双葉とハートロケットがトレードマークの小さなヒーロー！<br class="hidden sm:inline">
+            まだ知っている人が少ないけれど、みんなの応援パワーで日本中・未来へ羽ばたきます！
+          </p>
+
+          <!-- 応援いいねボタン＆シェアボタン（初期回数 0・全機種統一） -->
+          <div class="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 sm:gap-4">
+            <button id="cheer-btn" onclick="handleCheer(event)" class="w-full sm:w-auto bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 active:scale-95 text-white font-extrabold text-base sm:text-lg px-7 py-4 rounded-2xl shadow-lg shadow-pink-200 transition-all flex items-center justify-center gap-3 group">
+              <i class="fa-solid fa-heart text-xl group-hover:scale-125 transition-transform"></i>
+              <span>未来ダーを応援する！</span>
+              <span id="cheer-count" class="bg-white/25 px-3 py-0.5 rounded-full text-sm font-black">0</span>
+            </button>
+
+            <button onclick="shareSite()" class="w-full sm:w-auto bg-white hover:bg-sky-50 active:scale-95 text-sky-600 border-2 border-sky-300 font-extrabold text-sm sm:text-base px-6 py-4 rounded-2xl shadow-sm transition-all flex items-center justify-center gap-2">
+              <i class="fa-solid fa-copy"></i>
+              <span>紹介文をコピーして広める</span>
+            </button>
+          </div>
+          <p class="text-xs text-slate-400 font-bold">
+            ※どのスマホ・パソコンから見ても応援回数はみんなで共通だよ！何度でも押してパワーを送ろう！
+          </p>
+        </div>
+
+        <!-- 右側：未来ダーのビジュアル＆アニメーション演出 -->
+        <div class="lg:col-span-6 flex flex-col items-center">
+          <div class="relative w-full max-w-md">
+            <!-- 空のステージカード -->
+            <div class="relative rounded-3xl bg-gradient-to-b from-sky-300 via-sky-100 to-white p-6 sm:p-8 border-4 border-white shadow-2xl overflow-hidden">
+              <!-- 太陽と雲 -->
+              <div class="absolute -top-6 -right-6 w-24 h-24 rounded-full bg-yellow-300/60 blur-md"></div>
+              <div class="absolute top-5 left-6 text-white/80 text-4xl animate-float"><i class="fa-solid fa-cloud"></i></div>
+              <div class="absolute bottom-8 right-8 text-white/90 text-5xl animate-float" style="animation-delay: 1.2s;"><i class="fa-solid fa-cloud"></i></div>
+
+              <!-- 未来ダー公式イラストカード（透過背景を可愛くフレーム化＋アニメーション） -->
+              <div class="relative z-10 flex flex-col items-center">
+                <div class="animate-rocket-fly w-full">
+                  <!-- イラスト表示エリア（元画像 + 忠実再現SVG切り替えタブ付き） -->
+                  <div id="visual-stage" class="relative bg-white/90 rounded-2xl p-3 shadow-inner border-2 border-sky-200 flex items-center justify-center min-h-[240px] sm:min-h-[270px]">
+                    <!-- 忠実再現ベクターイラスト（デフォルトでくっきり綺麗に動く！） -->
+                    <div id="svg-character" class="w-full flex items-center justify-center">
+                      <svg viewBox="0 0 460 280" class="w-full h-auto max-h-[250px] drop-shadow-md" xmlns="http://www.w3.org/2000/svg">
+                        <!-- ジェット噴射の炎（後ろ側・アニメーション） -->
+                        <g class="flame-anim">
+                          <path d="M 355 132 Q 395 110 435 122 Q 410 132 428 140 Q 388 146 355 138 Z" fill="#e17088" stroke="#5c4b51" stroke-width="3.5" stroke-linejoin="round"/>
+                          <path d="M 372 133 Q 395 124 412 128 Q 395 135 372 133 Z" fill="#fef08a"/>
+                          
+                          <path d="M 365 162 Q 412 142 452 156 Q 424 168 442 178 Q 398 184 365 172 Z" fill="#e17088" stroke="#5c4b51" stroke-width="3.5" stroke-linejoin="round"/>
+                          <path d="M 385 164 Q 412 155 432 160 Q 410 168 385 164 Z" fill="#fef08a"/>
+                        </g>
+
+                        <!-- ロケット本体（青いボディ） -->
+                        <g>
+                          <!-- ロケット後部パーツ -->
+                          <path d="M 275 118 Q 335 115 352 155 Q 362 195 315 215 L 265 225 Z" fill="#7c96ab" stroke="#4a4e54" stroke-width="4" stroke-linejoin="round"/>
+                          <!-- ロケットメイン胴体 -->
+                          <path d="M 35 235 C 20 205, 85 155, 195 128 C 265 112, 310 120, 325 162 C 338 198, 290 225, 185 245 C 95 262, 48 258, 35 235 Z" fill="#8fa7bc" stroke="#4a4e54" stroke-width="4" stroke-linejoin="round"/>
+                        </g>
+
+                        <!-- 未来ダー本体 -->
+                        <g>
+                          <!-- 左手（元気に挙げている手） -->
+                          <path d="M 155 130 Q 135 95 130 68 Q 134 62 140 68 Q 144 62 148 70 Q 154 100 172 122" fill="#c7c9cc" stroke="#4a4e54" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+                          <!-- 丸い体・頭 -->
+                          <ellipse cx="215" cy="96" rx="58" ry="62" transform="rotate(18 215 96)" fill="#c7c9cc" stroke="#4a4e54" stroke-width="4"/>
+
+                          <!-- 頭の双葉（新芽） -->
+                          <g transform="translate(245, 36) rotate(22)">
+                            <path d="M 0 12 Q 2 -5 0 -16" stroke="#4a5d4e" stroke-width="4" stroke-linecap="round" fill="none"/>
+                            <!-- 左の葉 -->
+                            <path d="M 0 -10 Q -18 -24 -26 -12 Q -18 -2 0 -8 Z" fill="#748c77" stroke="#4a5d4e" stroke-width="3.5" stroke-linejoin="round"/>
+                            <!-- 右の葉 -->
+                            <path d="M 0 -10 Q 18 -24 26 -12 Q 18 -2 0 -8 Z" fill="#748c77" stroke="#4a5d4e" stroke-width="3.5" stroke-linejoin="round"/>
+                          </g>
+
+                          <!-- 「みらい」バイザー（ゴーグル） -->
+                          <g transform="rotate(20 212 76)">
+                            <rect x="160" y="56" width="102" height="34" rx="8" fill="#6b7280" stroke="#4a4e54" stroke-width="3.5"/>
+                            <text x="211" y="80" text-anchor="middle" fill="#e5e7eb" font-size="21" font-weight="800" letter-spacing="3">みらい</text>
+                          </g>
+
+                          <!-- ピンクのほっぺ -->
+                          <ellipse cx="166" cy="86" rx="13" ry="6.5" transform="rotate(20 166 86)" fill="#d67a8c" stroke="#4a4e54" stroke-width="2.5"/>
+                          <ellipse cx="232" cy="110" rx="13" ry="6.5" transform="rotate(20 232 110)" fill="#d67a8c" stroke="#4a4e54" stroke-width="2.5"/>
+
+                          <!-- 元気な笑顔の口 -->
+                          <path d="M 188 94 Q 198 100 206 102 Q 198 116 187 110 Q 184 102 188 94 Z" fill="#b86b77" stroke="#4a4e54" stroke-width="3" stroke-linejoin="round"/>
+
+                          <!-- 右手（ロケットに添えている手） -->
+                          <path d="M 218 142 Q 202 162 186 168 Q 182 172 188 175 Q 192 179 198 174 Q 214 166 230 148" fill="#c7c9cc" stroke="#4a4e54" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+                        </g>
+
+                        <!-- フロントの大きなピンクのハート -->
+                        <path d="M 75 215 C 65 170, 92 120, 122 128 C 138 132, 142 148, 142 148 C 142 148, 156 134, 172 144 C 196 158, 185 205, 75 215 Z" fill="#cf6a87" stroke="#4a4e54" stroke-width="4" stroke-linejoin="round"/>
+                      </svg>
+                    </div>
+
+                    <!-- アップロードされた原画モード（切り替え可能） -->
+                    <div id="original-image-box" class="hidden w-full flex flex-col items-center justify-center">
+                      <img src="Screenshot 2026-11-28 05.52.47.png" 
+                           onerror="this.onerror=null; this.src='https://placehold.co/420x240/e0f2fe/0284c7?text=未来ダー原画イラスト';" 
+                           alt="未来ダー原画イラスト" 
+                           class="max-h-[220px] w-auto object-contain rounded-xl border border-slate-200 shadow-sm">
+                      <span class="text-[11px] font-bold text-slate-500 mt-2">▲ 総合的な学習の時間で描かれた原画イラスト</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 表示切り替え＆ボイス吹き出し -->
+                <div class="mt-4 w-full flex flex-wrap items-center justify-between gap-2">
+                  <div class="bg-white/95 border border-sky-200 px-3.5 py-1.5 rounded-full text-xs font-extrabold text-sky-700 shadow-sm flex items-center gap-1.5">
+                    <span class="text-pink-500">💬</span>
+                    <span id="hero-speech">「ボクの名前は未来ダー！よろしくね！」</span>
+                  </div>
+
+                  <button onclick="toggleArtMode()" id="art-toggle-btn" class="text-xs font-bold bg-slate-800/80 hover:bg-slate-800 text-white px-3 py-1.5 rounded-full transition-colors">
+                    <i class="fa-solid fa-image mr-1"></i>原画を見る
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. 未来ダーのひみつ＆誕生ストーリー -->
+  <section id="about" class="py-14 sm:py-20 bg-white/80 border-y-2 border-sky-100">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="inline-block bg-sky-100 text-sky-700 font-extrabold text-xs px-3.5 py-1 rounded-full mb-2">ABOUT MIRAIDER</span>
+        <h2 class="text-2xl sm:text-4xl font-black text-slate-800">未来ダーってどんなキャラ？</h2>
+        <p class="text-slate-600 text-sm sm:text-base mt-2 font-medium">
+          学校の「総合的な学習の時間」から飛び出した、希望と愛のメッセンジャー！
+        </p>
+      </div>
+
+      <!-- 誕生秘話カード -->
+      <div class="cloud-card rounded-3xl p-6 sm:p-10 mb-12 relative overflow-hidden">
+        <div class="flex flex-col md:flex-row items-center gap-6 sm:gap-8">
+          <div class="w-20 h-20 sm:w-24 sm:h-24 shrink-0 rounded-3xl bg-gradient-to-br from-emerald-400 to-sky-500 flex items-center justify-center text-white text-4xl shadow-lg rotate-3">
+            <i class="fa-solid fa-school"></i>
+          </div>
+          <div class="space-y-3 text-center md:text-left">
+            <div class="inline-flex items-center gap-1.5 text-xs font-extrabold text-emerald-600 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">
+              <i class="fa-solid fa-book-open"></i> 誕生ストーリー
+            </div>
+            <h3 class="text-xl sm:text-2xl font-black text-slate-800">
+              「総合的な学習の時間」から生まれた小さなヒーロー！
+            </h3>
+            <p class="text-slate-600 text-sm sm:text-base leading-relaxed font-medium">
+              未来ダーは、学校の「総合的な学習の時間」の学びの中で誕生したオリジナルキャラクターです。<br>
+              今はまだ知っている人が少ないけれど、「みんなに笑顔と希望を届けたい！」という想いを乗せて、今日もハートロケットで未来へ向かって飛び続けています。このサイトを通じて、みんなで未来ダーの輪を広げていこう！
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3つのチャームポイント -->
+      <div id="charm" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- ポイント1 -->
+        <div class="bg-gradient-to-b from-emerald-50 to-white rounded-3xl p-6 border-2 border-emerald-200 shadow-sm hover:-translate-y-1.5 transition-transform">
+          <div class="w-14 h-14 rounded-2xl bg-emerald-400 text-white flex items-center justify-center text-2xl mb-4 shadow-md">
+            <i class="fa-solid fa-seedling"></i>
+          </div>
+          <span class="text-xs font-extrabold text-emerald-600">チャームポイント ①</span>
+          <h3 class="text-lg sm:text-xl font-black text-slate-800 mt-1 mb-2">頭の「希望の双葉」</h3>
+          <p class="text-slate-600 text-sm leading-relaxed font-medium">
+            丸い頭のてっぺんからぴょこんと生えた緑の双葉。みんなの学びや夢がぐんぐん育つ「未来への成長と希望」のシンボルだよ！
+          </p>
+        </div>
+
+        <!-- ポイント2 -->
+        <div class="bg-gradient-to-b from-sky-50 to-white rounded-3xl p-6 border-2 border-sky-200 shadow-sm hover:-translate-y-1.5 transition-transform">
+          <div class="w-14 h-14 rounded-2xl bg-slate-600 text-white flex items-center justify-center text-xl font-black mb-4 shadow-md">
+            みらい
+          </div>
+          <span class="text-xs font-extrabold text-sky-600">チャームポイント ②</span>
+          <h3 class="text-lg sm:text-xl font-black text-slate-800 mt-1 mb-2">特製「みらいバイザー」</h3>
+          <p class="text-slate-600 text-sm leading-relaxed font-medium">
+            ひらがなで「みらい」と書かれたクールなゴーグル！これをつけると、どんなに遠くの未来やみんなの笑顔もバッチリ見えるんだ。
+          </p>
+        </div>
+
+        <!-- ポイント3 -->
+        <div class="bg-gradient-to-b from-pink-50 to-white rounded-3xl p-6 border-2 border-pink-200 shadow-sm hover:-translate-y-1.5 transition-transform">
+          <div class="w-14 h-14 rounded-2xl bg-pink-400 text-white flex items-center justify-center text-2xl mb-4 shadow-md">
+            <i class="fa-solid fa-rocket"></i>
+          </div>
+          <span class="text-xs font-extrabold text-pink-600">チャームポイント ③</span>
+          <h3 class="text-lg sm:text-xl font-black text-slate-800 mt-1 mb-2">愛機「ハートロケット」</h3>
+          <p class="text-slate-600 text-sm leading-relaxed font-medium">
+            大きなピンクのハートが正面についた青いロケット！みんなの「応援する気持ち（ハート）」をエネルギーにして、勢いよく大空へ発進するよ！
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 【重要】あとから情報を追加・編集できる「未来ダー図鑑・設定資料メーカー」 -->
+  <section id="custom-editor" class="py-14 sm:py-20">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="inline-flex items-center gap-1.5 bg-emerald-100 text-emerald-800 font-extrabold text-xs px-3.5 py-1 rounded-full mb-2">
+          <i class="fa-solid fa-wand-magic-sparkles"></i> いつでもアップデート可能！
+        </span>
+        <h2 class="text-2xl sm:text-4xl font-black text-slate-800">未来ダー公式プロフィール図鑑</h2>
+        <p class="text-slate-600 text-sm sm:text-base mt-2 font-medium">
+          新しい設定やエピソードが分かり次第、下のフォームからいつでも自由に項目を追加・編集できます！
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- 左：現在のプロフィール図鑑表示（7カラム） -->
+        <div class="lg:col-span-7 cloud-card rounded-3xl p-6 sm:p-8">
+          <div class="flex items-center justify-between border-b-2 border-sky-100 pb-4 mb-5">
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-xl bg-sky-500 text-white flex items-center justify-center font-bold">
+                <i class="fa-solid fa-id-card"></i>
+              </span>
+              <h3 class="text-lg sm:text-xl font-black text-slate-800">キャラクターデータシート</h3>
+            </div>
+            <span class="text-xs font-bold text-slate-400 bg-slate-100 px-2.5 py-1 rounded-full">全端末リアルタイム共有</span>
+          </div>
+
+          <!-- プロフィール項目リスト（JSで動的描画） -->
+          <dl id="profile-list" class="space-y-3">
+            <!-- JSによってここに項目が挿入されます -->
+          </dl>
+
+          <!-- 新着エピソード・メモ欄 -->
+          <div class="mt-6 pt-5 border-t-2 border-dashed border-sky-200">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-sm font-black text-sky-700 flex items-center gap-1.5">
+                <i class="fa-solid fa-bullhorn text-pink-500"></i> 最新メモ・裏話コーナー
+              </span>
+            </div>
+            <p id="profile-memo-display" class="bg-sky-50/80 rounded-2xl p-4 text-sm text-slate-700 font-medium leading-relaxed border border-sky-100">
+              ただいま詳細設定を調査中！新しいヒミツが分かり次第、どんどん追記していくよ！
+            </p>
+          </div>
+        </div>
+
+        <!-- 右：設定追加・編集パネル（5カラム） -->
+        <div class="lg:col-span-5 bg-white rounded-3xl p-6 border-2 border-emerald-300 shadow-lg">
+          <h3 class="text-base sm:text-lg font-black text-emerald-800 flex items-center gap-2 mb-1">
+            <i class="fa-solid fa-plus-circle text-emerald-500"></i> 新しい設定を追加・編集する
+          </h3>
+          <p class="text-xs text-slate-500 font-medium mb-4">
+            分かった情報（誕生日・好きな食べ物・性格・必殺技など）を追加すると、図鑑にすぐ反映され、みんなの画面にも自動で共有されます。
+          </p>
+
+          <form id="add-profile-form" onsubmit="addProfileItem(event)" class="space-y-3">
+            <div>
+              <label class="block text-xs font-extrabold text-slate-700 mb-1">項目名（例：誕生日、好きな食べ物、必殺技）</label>
+              <input type="text" id="new-key" required placeholder="例：好きな食べ物" class="w-full rounded-xl border-2 border-slate-200 focus:border-emerald-400 focus:outline-none px-3.5 py-2.5 text-sm font-bold">
+            </div>
+            <div>
+              <label class="block text-xs font-extrabold text-slate-700 mb-1">内容・設定</label>
+              <input type="text" id="new-value" required placeholder="例：ハート型のいちごショートケーキ" class="w-full rounded-xl border-2 border-slate-200 focus:border-emerald-400 focus:outline-none px-3.5 py-2.5 text-sm font-bold">
+            </div>
+            <button type="submit" class="w-full bg-emerald-500 hover:bg-emerald-600 active:scale-95 text-white font-extrabold text-sm py-3 rounded-xl shadow-md transition-all flex items-center justify-center gap-2">
+              <i class="fa-solid fa-check"></i> 図鑑に項目を追加する
+            </button>
+          </form>
+
+          <!-- 最新メモの更新 -->
+          <div class="mt-5 pt-4 border-t border-slate-100 space-y-2">
+            <label class="block text-xs font-extrabold text-slate-700">最新メモ・エピソードを書き換える</label>
+            <textarea id="memo-input" rows="2" placeholder="新しく分かったエピソードを入力..." class="w-full rounded-xl border-2 border-slate-200 focus:border-sky-400 focus:outline-none px-3.5 py-2 text-xs font-bold"></textarea>
+            <button onclick="updateMemo()" class="w-full bg-sky-500 hover:bg-sky-600 active:scale-95 text-white font-extrabold text-xs py-2.5 rounded-xl transition-all">
+              メモを更新する
+            </button>
+          </div>
+
+          <!-- 書き出し・コピーボタン -->
+          <div class="mt-5 pt-4 border-t border-slate-100 flex flex-col gap-2">
+            <button onclick="exportProfileText()" class="w-full bg-slate-800 hover:bg-slate-900 active:scale-95 text-white font-bold text-xs py-2.5 rounded-xl transition-all flex items-center justify-center gap-1.5">
+              <i class="fa-solid fa-clipboard-list"></i> 更新した設定データをコピーする
+            </button>
+            <button onclick="resetProfile()" class="text-[11px] text-slate-400 hover:text-rose-500 font-bold text-center py-1 transition-colors">
+              初期状態に戻す
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 未来ダーと遊ぼう！ミニコーナー（おみくじ＆応援メッセージボード） -->
+  <section id="play" class="py-14 sm:py-20 bg-gradient-to-b from-sky-100/70 to-pink-50/70 border-t-2 border-sky-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="inline-block bg-pink-100 text-pink-700 font-extrabold text-xs px-3.5 py-1 rounded-full mb-2">INTERACTIVE FUN</span>
+        <h2 class="text-2xl sm:text-4xl font-black text-slate-800">未来ダーと遊ぼう！</h2>
+        <p class="text-slate-600 text-sm sm:text-base mt-2 font-medium">
+          今日のみらい運勢を占ったり、応援メッセージを送って未来ダーをパワーアップさせよう！
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        
+        <!-- 左：今日の未来ダーおみくじ（5カラム） -->
+        <div class="lg:col-span-5 cloud-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between text-center">
+          <div>
+            <div class="inline-flex items-center gap-1.5 bg-amber-100 text-amber-800 text-xs font-extrabold px-3 py-1 rounded-full mb-3">
+              <i class="fa-solid fa-star"></i> 1日1回運だめし！
+            </div>
+            <h3 class="text-xl sm:text-2xl font-black text-slate-800 mb-2">今日の未来ダー占い</h3>
+            <p class="text-xs sm:text-sm text-slate-500 font-medium mb-6">
+              ボタンを押すと、未来ダーがロケットに乗って今日のラッキーメッセージを届けてくれるよ！
+            </p>
+
+            <!-- 占い結果ボックス -->
+            <div id="omikuji-result-box" class="bg-gradient-to-br from-sky-50 to-emerald-50 border-2 border-sky-200 rounded-2xl p-5 min-h-[190px] flex flex-col items-center justify-center transition-all">
+              <div id="omikuji-icon" class="text-4xl mb-2 animate-bounce">🚀</div>
+              <div id="omikuji-rank" class="text-lg sm:text-xl font-black text-sky-600">ボタンを押して占おう！</div>
+              <p id="omikuji-message" class="text-xs sm:text-sm text-slate-600 font-bold mt-2 leading-relaxed">
+                未来ダーが発射準備をして待っているよ！
+              </p>
+              <div id="omikuji-lucky" class="hidden mt-3 bg-white px-3 py-1 rounded-full text-xs font-extrabold text-pink-600 border border-pink-200">
+                ラッキーアイテム：双葉のキーホルダー
+              </div>
+            </div>
+          </div>
+
+          <button onclick="drawOmikuji()" class="mt-6 w-full bg-gradient-to-r from-amber-400 to-orange-400 hover:from-amber-500 hover:to-orange-500 active:scale-95 text-white font-black text-base py-3.5 rounded-2xl shadow-md transition-all flex items-center justify-center gap-2">
+            <i class="fa-solid fa-wand-sparkles"></i> 未来ダーおみくじを引く！
+          </button>
+        </div>
+
+        <!-- 右：応援メッセージボード（7カラム・初期0件・全機種統一） -->
+        <div class="lg:col-span-7 cloud-card rounded-3xl p-6 sm:p-8 flex flex-col">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h3 class="text-xl sm:text-2xl font-black text-slate-800 flex items-center gap-2">
+                <i class="fa-solid fa-comments text-pink-500"></i> みんなの応援メッセージボード
+              </h3>
+              <p class="text-xs text-slate-500 font-medium mt-0.5">
+                未来ダーへの応援コメントを書いて、認知度アップを応援しよう！（全機種共通・リアルタイム反映）
+              </p>
+            </div>
+            <span id="comment-count-badge" class="bg-pink-100 text-pink-700 text-xs font-extrabold px-3 py-1 rounded-full">0件</span>
+          </div>
+
+          <!-- 投稿フォーム -->
+          <form onsubmit="postComment(event)" class="bg-sky-50/70 p-4 rounded-2xl border border-sky-200 mb-5 space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <input type="text" id="comment-name" placeholder="ニックネーム（例：みらいファン）" class="sm:col-span-1 rounded-xl border border-sky-200 bg-white px-3 py-2 text-xs sm:text-sm font-bold focus:outline-none focus:border-sky-400">
+              <input type="text" id="comment-text" required placeholder="応援メッセージ（例：ロケットがかっこいい！応援してるよ！）" class="sm:col-span-2 rounded-xl border border-sky-200 bg-white px-3 py-2 text-xs sm:text-sm font-bold focus:outline-none focus:border-sky-400">
+            </div>
+            <div class="flex justify-end">
+              <button type="submit" class="bg-pink-500 hover:bg-pink-600 active:scale-95 text-white text-xs sm:text-sm font-extrabold px-5 py-2 rounded-xl shadow-sm transition-all flex items-center gap-1.5">
+                <i class="fa-solid fa-paper-plane"></i> 応援コメントを投稿する
+              </button>
+            </div>
+          </form>
+
+          <!-- コメント一覧（初期状態は空でプレースホルダーを表示） -->
+          <div id="comment-list" class="space-y-3 max-h-[280px] overflow-y-auto pr-1">
+            <div class="text-center py-10 px-4 bg-white/70 rounded-2xl border-2 border-dashed border-sky-200">
+              <p class="text-sm font-extrabold text-slate-500">まだ応援メッセージはありません</p>
+              <p class="text-xs font-medium text-slate-400 mt-1">上のフォームから最初の応援メッセージを送ってね！</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- フッター -->
+  <footer class="bg-white border-t-2 border-sky-100 py-8 text-center">
+    <div class="max-w-4xl mx-auto px-4 space-y-3">
+      <div class="flex items-center justify-center gap-2 text-sky-600 font-black text-lg">
+        <i class="fa-solid fa-seedling text-emerald-500"></i>
+        <span>未来ダー（みらいだー）認知度アップ応援プロジェクト</span>
+      </div>
+      <p class="text-xs text-slate-500 font-medium">
+        総合的な学習の時間から生まれたヒーロー「未来ダー」をみんなで応援しよう！
+      </p>
+      <div class="pt-2">
+        <a href="#top" class="inline-flex items-center gap-1 text-xs font-extrabold text-sky-500 hover:text-sky-700">
+          <i class="fa-solid fa-arrow-up"></i> ページのトップへ戻る
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JavaScript ロジック（全端末リアルタイム統一同期 + オフラインセーフティ対応） -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      setDoc,
+      addDoc,
+      onSnapshot,
+      collection,
+      increment,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // ==========================================
+    // 1. 初期データ定義（応援0回・メッセージ0件からスタート）
+    // ==========================================
+    const DEFAULT_PROFILE = [
+      { key: '名前', value: '未来ダー（みらいだー）' },
+      { key: '出身・誕生', value: '学校の「総合的な学習の時間」' },
+      { key: 'チャームポイント', value: '頭の双葉・みらいバイザー・ピンクのほっぺ' },
+      { key: '愛機（乗り物）', value: '大きなピンクのハートがついた青いロケット' },
+      { key: '現在の目標', value: 'たくさんの人に名前を覚えてもらうこと！' }
+    ];
+
+    const DEFAULT_MEMO = 'ただいま詳細設定を調査中！新しいヒミツや特技が分かり次第、右側のフォームからどんどん追記していくよ！';
+
+    // 状態変数（初期値は必ず0・空配列）
+    let cheerCount = 0;
+    let profileItems = [...DEFAULT_PROFILE];
+    let profileMemo = DEFAULT_MEMO;
+    let comments = [];
+    let isOriginalArt = false;
+
+    // クラウド同期用変数
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    let isCloudReady = false;
+
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'miraider-official-site';
+
+    // ==========================================
+    // 2. データベース初期化と全機種リアルタイム同期
+    // ==========================================
+    async function initSharedData() {
+      try {
+        if (typeof __firebase_config === 'undefined' || !__firebase_config) {
+          // クラウド設定がない環境用の安全なフォールバック表示
+          renderAll();
+          return;
+        }
+
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        // RULE 3: 認証を完了させてからデータアクセスを行う
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          const cred = await signInWithCustomToken(auth, __initial_auth_token);
+          currentUser = cred.user;
+        } else {
+          const cred = await signInAnonymously(auth);
+          currentUser = cred.user;
+        }
+
+        if (!currentUser) {
+          renderAll();
+          return;
+        }
+        isCloudReady = true;
+
+        // RULE 1: 公開共有パスを使用（全端末・全ユーザーで統一）
+        const statsDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'miraider_state', 'shared_stats');
+        const profileDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'miraider_state', 'shared_profile');
+        const commentsColRef = collection(db, 'artifacts', appId, 'public', 'data', 'miraider_comments');
+
+        // ① 応援カウントのリアルタイム監視（初期値は必ず 0）
+        onSnapshot(statsDocRef, (snapshot) => {
+          if (snapshot.exists()) {
+            const data = snapshot.data();
+            cheerCount = typeof data.cheers === 'number' ? data.cheers : 0;
+          } else {
+            cheerCount = 0;
+            setDoc(statsDocRef, { cheers: 0 }, { merge: true }).catch(() => {});
+          }
+          updateCheerDisplay();
+        }, (err) => {
+          console.error('応援カウント同期エラー:', err);
+        });
+
+        // ② 公式プロフィール図鑑のリアルタイム監視
+        onSnapshot(profileDocRef, (snapshot) => {
+          if (snapshot.exists()) {
+            const data = snapshot.data();
+            if (Array.isArray(data.items) && data.items.length > 0) {
+              profileItems = data.items;
+            } else {
+              profileItems = [...DEFAULT_PROFILE];
+            }
+            profileMemo = typeof data.memo === 'string' ? data.memo : DEFAULT_MEMO;
+          } else {
+            profileItems = [...DEFAULT_PROFILE];
+            profileMemo = DEFAULT_MEMO;
+            setDoc(profileDocRef, {
+              items: DEFAULT_PROFILE,
+              memo: DEFAULT_MEMO
+            }, { merge: true }).catch(() => {});
+          }
+          renderProfile();
+        }, (err) => {
+          console.error('プロフィール同期エラー:', err);
+        });
+
+        // ③ 応援メッセージボードのリアルタイム監視（初期状態は空・0件）
+        // RULE 2: シンプルなcollectionクエリで全件取得し、JS側で時系列ソート
+        onSnapshot(commentsColRef, (snapshot) => {
+          const fetched = [];
+          snapshot.forEach((docSnap) => {
+            const d = docSnap.data();
+            fetched.push({
+              id: docSnap.id,
+              name: d.name || '未来ダー応援団',
+              text: d.text || '',
+              time: d.time || '',
+              createdAtMs: d.createdAtMs || 0
+            });
+          });
+          fetched.sort((a, b) => a.createdAtMs - b.createdAtMs);
+          comments = fetched;
+          renderComments();
+        }, (err) => {
+          console.error('メッセージ同期エラー:', err);
+        });
+
+      } catch (error) {
+        console.error('初期化エラー:', error);
+        renderAll();
+      }
+    }
+
+    function renderAll() {
+      updateCheerDisplay();
+      renderProfile();
+      renderComments();
+    }
+
+    function updateCheerDisplay() {
+      const countEl = document.getElementById('cheer-count');
+      if (countEl) {
+        countEl.textContent = cheerCount;
+      }
+    }
+
+    // ==========================================
+    // 3. トースト通知（alert代替）
+    // ==========================================
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+      const toast = document.createElement('div');
+      const bgClass = type === 'success' ? 'bg-emerald-600' : type === 'pink' ? 'bg-pink-500' : 'bg-sky-600';
+      toast.className = `${bgClass} text-white text-xs sm:text-sm font-extrabold px-4 py-3 rounded-2xl shadow-xl flex items-center gap-2 transition-all transform translate-y-2 opacity-0`;
+      toast.innerHTML = `<i class="fa-solid fa-sparkles"></i><span>${message}</span>`;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 2800);
+    }
+
+    // ==========================================
+    // 4. ヒーローセクションのインタラクション
+    // ==========================================
+    async function handleCheer(event) {
+      cheerCount++;
+      const countEl = document.getElementById('cheer-count');
+      if (countEl) {
+        countEl.textContent = cheerCount;
+        countEl.classList.add('scale-125');
+        setTimeout(() => countEl.classList.remove('scale-125'), 150);
+      }
+
+      // クリック位置からハートを飛ばす演出
+      const heart = document.createElement('div');
+      heart.className = 'pop-heart text-pink-500 text-2xl';
+      heart.innerHTML = '<i class="fa-solid fa-heart"></i>';
+      const x = event?.clientX || window.innerWidth / 2;
+      const y = event?.clientY || window.innerHeight / 2;
+      heart.style.left = `${x - 12}px`;
+      heart.style.top = `${y - 12}px`;
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 900);
+
+      // 未来ダーのセリフ反応
+      const cheersTalk = [
+        '「わーい！応援パワーがロケットに満タンだ！」',
+        '「ありがとう！もっと高く未来へ飛べるよ！」',
+        '「みんなのハートがボクのエネルギーだよ！」',
+        '「認知度アップまでもう少し！よろしくね！」'
+      ];
+      const speechEl = document.getElementById('hero-speech');
+      if (speechEl) {
+        speechEl.textContent = cheersTalk[Math.floor(Math.random() * cheersTalk.length)];
+      }
+
+      // 全端末共有データへ +1 を反映（オフライン時はメモリ上で安全に継続）
+      if (isCloudReady && currentUser && db) {
+        try {
+          const statsDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'miraider_state', 'shared_stats');
+          await setDoc(statsDocRef, { cheers: increment(1) }, { merge: true });
+        } catch (err) {
+          console.error('応援カウント保存エラー:', err);
+        }
+      }
+    }
+
+    // 吹き出しの定期切り替え
+    function startSpeechCycle() {
+      const speeches = [
+        '「ボクの名前は未来ダー！よろしくね！」',
+        '「総合的な学習の時間からやってきたよ！」',
+        '「頭の双葉は希望のしるしなんだ♪」',
+        '「ハートロケットで未来へレッツゴー！」'
+      ];
+      let idx = 0;
+      setInterval(() => {
+        idx = (idx + 1) % speeches.length;
+        const speechEl = document.getElementById('hero-speech');
+        if (speechEl) speechEl.textContent = speeches[idx];
+      }, 4500);
+    }
+
+    // ベクターアニメーションと原画画像の切り替え
+    function toggleArtMode() {
+      isOriginalArt = !isOriginalArt;
+      const svgBox = document.getElementById('svg-character');
+      const imgBox = document.getElementById('original-image-box');
+      const btn = document.getElementById('art-toggle-btn');
+
+      if (!svgBox || !imgBox || !btn) return;
+
+      if (isOriginalArt) {
+        svgBox.classList.add('hidden');
+        imgBox.classList.remove('hidden');
+        btn.innerHTML = '<i class="fa-solid fa-wand-magic-sparkles mr-1"></i>イラストに戻す';
+      } else {
+        imgBox.classList.add('hidden');
+        svgBox.classList.remove('hidden');
+        btn.innerHTML = '<i class="fa-solid fa-image mr-1"></i>原画を見る';
+      }
+    }
+
+    // SNS・友達紹介用テキストコピー（iFrame対応 execCommand 使用）
+    function shareSite() {
+      const shareText = `🚀未来へ飛ぶヒーロー『未来ダー』を応援しよう！🌱\n学校の「総合的な学習の時間」から生まれた可愛いキャラクター「未来ダー」の公式応援サイトだよ！みんなで認知度を広めよう！ #未来ダー #みらいだー`;
+      copyToClipboard(shareText, '紹介メッセージをコピーしました！友達やSNSに貼り付けて広めよう！');
+    }
+
+    function copyToClipboard(text, successMsg) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg, 'success');
+      } catch (err) {
+        showToast('コピーに失敗しました。手動で選択してコピーしてください。', 'pink');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // ==========================================
+    // 5. 未来ダー図鑑・カスタム編集機能（全端末共通保存）
+    // ==========================================
+    function renderProfile() {
+      const listEl = document.getElementById('profile-list');
+      if (!listEl) return;
+      listEl.innerHTML = '';
+
+      profileItems.forEach((item, index) => {
+        const row = document.createElement('div');
+        row.className = 'flex flex-col sm:flex-row sm:items-center justify-between bg-slate-50 hover:bg-sky-50/60 transition-colors rounded-2xl px-4 py-3 border border-slate-200/80 gap-1 sm:gap-4 group';
+        row.innerHTML = `
+          <dt class="text-xs sm:text-sm font-black text-sky-700 shrink-0 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            ${escapeHTML(item.key)}
+          </dt>
+          <div class="flex items-center justify-between sm:justify-end gap-3 w-full">
+            <dd class="text-sm sm:text-base font-bold text-slate-800 sm:text-right">${escapeHTML(item.value)}</dd>
+            <button onclick="deleteProfileItem(${index})" title="この項目を削除" class="text-slate-300 hover:text-rose-500 transition-colors text-xs px-1.5 py-1">
+              <i class="fa-solid fa-trash-can"></i>
+            </button>
+          </div>
+        `;
+        listEl.appendChild(row);
+      });
+
+      const memoDisp = document.getElementById('profile-memo-display');
+      const memoInp = document.getElementById('memo-input');
+      if (memoDisp) memoDisp.textContent = profileMemo;
+      if (memoInp && document.activeElement !== memoInp) {
+        memoInp.value = profileMemo;
+      }
+    }
+
+    async function saveProfileToCloud() {
+      if (isCloudReady && currentUser && db) {
+        try {
+          const profileDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'miraider_state', 'shared_profile');
+          await setDoc(profileDocRef, {
+            items: profileItems,
+            memo: profileMemo
+          }, { merge: true });
+        } catch (err) {
+          console.error('プロフィール保存エラー:', err);
+        }
+      }
+    }
+
+    async function addProfileItem(event) {
+      event.preventDefault();
+      const keyInput = document.getElementById('new-key');
+      const valInput = document.getElementById('new-value');
+      const key = keyInput.value.trim();
+      const value = valInput.value.trim();
+
+      if (!key || !value) return;
+
+      const existingIndex = profileItems.findIndex(item => item.key === key);
+      if (existingIndex !== -1) {
+        profileItems[existingIndex].value = value;
+        showToast(`「${key}」の情報を更新しました！（全端末に共有）`, 'success');
+      } else {
+        profileItems.push({ key, value });
+        showToast(`図鑑に「${key}」を追加しました！（全端末に共有）`, 'success');
+      }
+
+      keyInput.value = '';
+      valInput.value = '';
+      renderProfile();
+      await saveProfileToCloud();
+    }
+
+    async function deleteProfileItem(index) {
+      const removed = profileItems.splice(index, 1);
+      renderProfile();
+      if (removed.length) {
+        showToast(`「${removed[0].key}」を削除しました`, 'info');
+      }
+      await saveProfileToCloud();
+    }
+
+    async function updateMemo() {
+      const val = document.getElementById('memo-input').value.trim();
+      if (!val) return;
+      profileMemo = val;
+      renderProfile();
+      showToast('最新メモを更新しました！（全端末に共有）', 'success');
+      await saveProfileToCloud();
+    }
+
+    function exportProfileText() {
+      let text = '【未来ダー（みらいだー）公式プロフィール図鑑】\n';
+      profileItems.forEach(item => {
+        text += `・${item.key}：${item.value}\n`;
+      });
+      text += `\n【最新メモ】\n${profileMemo}`;
+      copyToClipboard(text, '最新のプロフィール設定テキストをコピーしました！');
+    }
+
+    async function resetProfile() {
+      profileItems = [...DEFAULT_PROFILE];
+      profileMemo = DEFAULT_MEMO;
+      renderProfile();
+      showToast('図鑑を初期状態に戻しました', 'info');
+      await saveProfileToCloud();
+    }
+
+    // ==========================================
+    // 6. 未来ダーおみくじ（占い）
+    // ==========================================
+    function drawOmikuji() {
+      const results = [
+        {
+          icon: '🚀✨',
+          rank: '超大吉：未来へロケット発進！',
+          msg: '今日は何をやっても絶好調！新しいことにチャレンジすると、未来ダーのようにぐんぐん成長できるよ！',
+          lucky: 'ラッキーアイテム：緑色のペンやノート'
+        },
+        {
+          icon: '💖🌟',
+          rank: 'ハート満タン吉：みんなの人気者！',
+          msg: 'あなたの優しさが周りに伝わる素敵な1日。友達に笑顔で挨拶すると、もっと嬉しいことが起こるかも！',
+          lucky: 'ラッキーアイテム：ハート型の小物'
+        },
+        {
+          icon: '🌱☀️',
+          rank: '双葉スクスク吉：ひらめき大爆発！',
+          msg: '勉強や調べ学習で「なるほど！」という大発見がありそう。疑問に思ったことはどんどん調べてみよう！',
+          lucky: 'ラッキーアイテム：図鑑や辞書'
+        },
+        {
+          icon: '🛸💫',
+          rank: 'ミラクル吉：未来からのグッドニュース！',
+          msg: 'ずっと楽しみにしていたことや、嬉しい連絡がやってくる予感！ワクワクしながら過ごそう！',
+          lucky: 'ラッキーアイテム：空色のハンカチ'
+        }
+      ];
+
+      const box = document.getElementById('omikuji-result-box');
+      const iconEl = document.getElementById('omikuji-icon');
+      const rankEl = document.getElementById('omikuji-rank');
+      const msgEl = document.getElementById('omikuji-message');
+      const luckyEl = document.getElementById('omikuji-lucky');
+
+      if (!box || !iconEl || !rankEl || !msgEl || !luckyEl) return;
+
+      box.classList.add('scale-95', 'opacity-70');
+      setTimeout(() => {
+        const picked = results[Math.floor(Math.random() * results.length)];
+        iconEl.textContent = picked.icon;
+        rankEl.textContent = picked.rank;
+        msgEl.textContent = picked.msg;
+        luckyEl.textContent = picked.lucky;
+        luckyEl.classList.remove('hidden');
+
+        box.classList.remove('scale-95', 'opacity-70');
+        showToast('未来ダーがおみくじを届けてくれたよ！', 'pink');
+      }, 220);
+    }
+
+    // ==========================================
+    // 7. 応援メッセージボード（初期状態0件・全端末共通）
+    // ==========================================
+    function renderComments() {
+      const listEl = document.getElementById('comment-list');
+      const badgeEl = document.getElementById('comment-count-badge');
+      if (!listEl || !badgeEl) return;
+
+      badgeEl.textContent = `${comments.length}件`;
+      listEl.innerHTML = '';
+
+      if (comments.length === 0) {
+        listEl.innerHTML = `
+          <div class="text-center py-10 px-4 bg-white/70 rounded-2xl border-2 border-dashed border-sky-200">
+            <p class="text-sm font-extrabold text-slate-500">まだ応援メッセージはありません</p>
+            <p class="text-xs font-medium text-slate-400 mt-1">上のフォームから最初の応援メッセージを送ってね！</p>
+          </div>
+        `;
+        return;
+      }
+
+      comments.slice().reverse().forEach(c => {
+        const card = document.createElement('div');
+        card.className = 'bg-white rounded-2xl p-3.5 border border-sky-100 shadow-sm flex items-start gap-3';
+        card.innerHTML = `
+          <div class="w-9 h-9 rounded-full bg-gradient-to-tr from-sky-400 to-pink-400 text-white flex items-center justify-center font-black text-sm shrink-0">
+            ${escapeHTML(c.name.charAt(0) || '未')}
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-black text-slate-700 truncate">${escapeHTML(c.name)}</span>
+              <span class="text-[10px] font-bold text-slate-400 shrink-0">${escapeHTML(c.time)}</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600 font-medium mt-1 break-words">${escapeHTML(c.text)}</p>
+          </div>
+        `;
+        listEl.appendChild(card);
+      });
+    }
+
+    async function postComment(event) {
+      event.preventDefault();
+      const nameInput = document.getElementById('comment-name');
+      const textInput = document.getElementById('comment-text');
+      const name = nameInput.value.trim() || '未来ダー応援団';
+      const text = textInput.value.trim();
+
+      if (!text) return;
+
+      const now = new Date();
+      const month = now.getMonth() + 1;
+      const day = now.getDate();
+      const hours = now.getHours().toString().padStart(2, '0');
+      const mins = now.getMinutes().toString().padStart(2, '0');
+      const timeStr = `${month}/${day} ${hours}:${mins}`;
+      const createdAtMs = Date.now();
+
+      textInput.value = '';
+
+      if (isCloudReady && currentUser && db) {
+        try {
+          const commentsColRef = collection(db, 'artifacts', appId, 'public', 'data', 'miraider_comments');
+          await addDoc(commentsColRef, {
+            name,
+            text,
+            time: timeStr,
+            createdAtMs,
+            createdAt: serverTimestamp()
+          });
+          showToast('応援メッセージを投稿しました！みんなに共有されたよ！', 'pink');
+        } catch (err) {
+          console.error('コメント投稿エラー:', err);
+          // オフラインや通信エラー時の安全なフォールバック
+          comments.push({ name, text, time: timeStr, createdAtMs });
+          renderComments();
+          showToast('応援メッセージを投稿しました！', 'pink');
+        }
+      } else {
+        // クラウド未接続時のフォールバック
+        comments.push({ name, text, time: timeStr, createdAtMs });
+        renderComments();
+        showToast('応援メッセージを投稿しました！ありがとう！', 'pink');
+      }
+    }
+
+    // XSS対策用エスケープ関数
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // HTMLの onclick / onsubmit 属性から呼び出せるようにグローバル登録
+    window.handleCheer = handleCheer;
+    window.shareSite = shareSite;
+    window.toggleArtMode = toggleArtMode;
+    window.addProfileItem = addProfileItem;
+    window.deleteProfileItem = deleteProfileItem;
+    window.updateMemo = updateMemo;
+    window.exportProfileText = exportProfileText;
+    window.resetProfile = resetProfile;
+    window.drawOmikuji = drawOmikuji;
+    window.postComment = postComment;
+
+    // ページ読み込み時に初期化開始
+    window.addEventListener('DOMContentLoaded', () => {
+      renderAll();
+      startSpeechCycle();
+      initSharedData();
+    });
+  </script>
+</body>
+</html>
